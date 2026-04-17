@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BDSM 意願調查工具</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; background: #1a1a1a; color: #eee; padding: 20px; }
+        .category { background: #333; margin-bottom: 10px; border-radius: 8px; overflow: hidden; }
+        .category-title { padding: 15px; cursor: pointer; background: #444; font-weight: bold; display: flex; justify-content: space-between; }
+        .items { display: none; padding: 10px; background: #222; }
+        .item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #333; }
+        .item-name { flex: 1; font-size: 14px; }
+        .options { display: flex; gap: 5px; }
+        .options button { border: 1px solid #666; background: transparent; color: #ccc; padding: 5px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+        .options button.active { background: #d32f2f; border-color: #d32f2f; color: white; }
+        #summary-btn { width: 100%; padding: 15px; background: #d32f2f; color: white; border: none; border-radius: 8px; font-size: 16px; margin-top: 20px; }
+        #result-area { margin-top: 20px; padding: 15px; background: #fff; color: #000; border-radius: 8px; display: none; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+
+    <h2>BDSM 意願調查表</h2>
+    <p style="font-size: 12px; color: #888;">點擊類別展開項目，選好後點擊最下方生成總結。</p>
+
+    <div class="category">
+        <div class="category-title" onclick="toggleCategory(this)">繩縛類 (Kinbaku) <span>+</span></div>
+        <div class="items">
+            <div class="item">
+                <span class="item-name">五紅木 / 後手縛</span>
+                <div class="options" data-item="五紅木">
+                    <button onclick="selectOpt(this, 'NO')">NO</button>
+                    <button onclick="selectOpt(this, '3')">3</button>
+                    <button onclick="selectOpt(this, '4')">4</button>
+                    <button onclick="selectOpt(this, '5')">5</button>
+                    <button onclick="selectOpt(this, '6')">6</button>
+                </div>
+            </div>
+            </div>
+    </div>
+
+    <button id="summary-btn" onclick="generateSummary()">生成我的意願總結</button>
+    <div id="result-area" id="capture-area"></div>
+
+    <script>
+        function toggleCategory(el) {
+            const items = el.nextElementSibling;
+            items.style.display = items.style.display === 'block' ? 'none' : 'block';
+            el.querySelector('span').innerText = items.style.display === 'block' ? '-' : '+';
+        }
+
+        function selectOpt(btn, val) {
+            const parent = btn.parentElement;
+            parent.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            parent.setAttribute('data-value', val);
+        }
+
+        function generateSummary() {
+            let text = "我的 BDSM 意願清單：\n\n";
+            document.querySelectorAll('.item').forEach(item => {
+                const name = item.querySelector('.item-name').innerText;
+                const val = item.querySelector('.options').getAttribute('data-value');
+                if (val) text += `${name}: ${val}\n`;
+            });
+            const res = document.getElementById('result-area');
+            res.innerText = text;
+            res.style.display = 'block';
+            res.scrollIntoView();
+        }
+    </script>
+</body>
+</html>
